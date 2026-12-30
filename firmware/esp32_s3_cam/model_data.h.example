@@ -1,0 +1,14 @@
+// Placeholder header showing the format exported by `od-export`.
+// Generate the real `model_data.h` after training & INT8 quantization:
+//   od-export --model runs/tinyml/<run>/model_int8.tflite \
+//             --labels runs/tinyml/<run>/labels.json \
+//             --out-dir firmware/esp32_s3_cam
+#pragma once
+
+#include <cstddef>
+#include <cstdint>
+
+alignas(16) const unsigned char g_model_data[] = {
+  0x00,
+};
+const std::size_t g_model_data_len = 1;

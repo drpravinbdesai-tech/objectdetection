@@ -1,0 +1,27 @@
+# Default TinyML training & INT8 quantization settings for ESP32-S3-WROOM (N16R8) CAM.
+model:
+  architecture: mobilenet_v2
+  alpha: 0.35
+  input_size: 96        # 96x96 recommended for fast ESP32-S3 inference (~120-250 ms); try 128 for extra detail
+  dropout: 0.25
+
+training:
+  epochs: 25
+  fine_tune_epochs: 10
+  batch_size: 32
+  learning_rate: 0.001
+  fine_tune_lr: 0.0001
+  seed: 42
+  output_dir: runs/tinyml
+
+augmentation:
+  horizontal_flip: true
+  vertical_flip: true
+  rotation_factor: 0.08
+  brightness_factor: 0.2
+  contrast_factor: 0.2
+
+quantization:
+  full_int8: true
+  calibration_samples: 150
+  max_model_bytes: 1048576  # 1 MB Flash budget

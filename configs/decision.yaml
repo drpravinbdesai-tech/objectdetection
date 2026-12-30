@@ -1,0 +1,13 @@
+# Shared decision thresholds mirrored in firmware/esp32_s3_cam/decision_rules.h.
+# Keep Python and C++ thresholds aligned so CI evaluation reflects field behavior.
+classes:
+  sugar: sugar_bag
+  wrong: wrong_item
+  empty: empty_belt
+
+thresholds:
+  sugar_min_prob: 0.85       # Minimum probability required to count a valid sugar bag
+  sugar_min_margin: 0.30     # Required gap over the next-highest class probability
+  empty_min_prob: 0.70       # Ignore false IR trigger when belt is empty
+  min_luma: 35               # Reject dark frames (LED failure / obstruction)
+  max_luma: 225              # Reject washed-out frames (glare / overexposure)

@@ -1,0 +1,24 @@
+# Copy to configs/dataset.yaml and point `root` at your captured ESP32-S3-CAM images.
+# Expected layout:
+#   <root>/
+#     train/{sugar_bag,wrong_item,empty_belt}/*.jpg
+#     val/{sugar_bag,wrong_item,empty_belt}/*.jpg
+#     test/{sugar_bag,wrong_item,empty_belt}/*.jpg
+root: data
+splits:
+  train: train
+  val: val
+  test: test
+classes:
+  - sugar_bag
+  - wrong_item
+  - empty_belt
+min_images_per_class:
+  train: 100
+  val: 30
+  test: 15
+allowed_extensions:
+  - .jpg
+  - .jpeg
+  - .png
+check_image_integrity: true

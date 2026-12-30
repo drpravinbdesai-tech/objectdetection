@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Testing & linting
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Datasets & model outputs (never commit bulky images or weights)
+data/
+datasets/
+runs/
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.h5
+*.keras
+
+# Firmware build artifacts & local secrets
+firmware/esp32_s3_cam/build/
+firmware/arduino_uno/build/
+firmware/esp32_s3_cam/model_data.h
+*.bin
+*.elf
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
